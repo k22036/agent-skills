@@ -1,0 +1,8 @@
+{
+  "name": "agent-skills",
+  "version": "1.0.0",
+  "description": "コード・コメント・簡素化の3観点で変更を日本語でレビューする",
+  "author": {
+    "name": "k22036"
+  }
+}

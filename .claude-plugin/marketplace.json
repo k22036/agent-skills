@@ -1,0 +1,14 @@
+{
+  "name": "k22036-skills",
+  "owner": {
+    "name": "k22036"
+  },
+  "plugins": [
+    {
+      "name": "agent-skills",
+      "source": "./.claude",
+      "description": "コード・コメント・簡素化の3観点で変更をレビューするスキル"
+    }
+  ],
+  "description": "k22036のClaude Code用スキル"
+}
