@@ -2,6 +2,8 @@
 
 `review-quality` は、バグ・明文規約違反、コメントの正確性、振る舞いを保つ簡素化の観点から差分を日本語でレビューします。[レビュー基準](REVIEW.md) · [スキル定義](.claude/skills/review-quality/SKILL.md)
 
+`test-review` は、変更された挙動のテスト漏れと、既存テストの回帰検出力・保守性を日本語でレビューします。[スキル定義](.claude/skills/test-review/SKILL.md)
+
 ## インストール
 
 **Claude Codeプラグイン**の場合は、Claude Codeの対話画面で実行します。
@@ -13,21 +15,22 @@
 
 全プロジェクトで使う場合は `User` を選びます。現在のセッションに読み込むには `/reload-plugins` を実行します。
 
-**Claude CodeとCodexの両方**で使う場合は、ターミナルで実行します（Node.js 22.20以降）。
+**Claude CodeとCodexの両方**で使う場合は、使うスキルの行をターミナルで実行します（Node.js 22.20以降）。
 
 ```sh
 npx skills add k22036/agent-skills --skill review-quality -a claude-code -a codex -g
+npx skills add k22036/agent-skills --skill test-review -a claude-code -a codex -g
 ```
 
 プロジェクト単位で共有する場合は、リポジトリのルートで `-g` を外して実行します。
 
 ## 使い方
 
-| インストール先 | 入力例 |
-| --- | --- |
-| Claude Codeプラグイン | `/agent-skills:review-quality main` |
-| Claude Code（`npx`） | `/review-quality main` |
-| Codex CLI・IDE拡張 | `$review-quality mainとの差分をレビューして` |
+| インストール先 | コードレビュー | テストレビュー |
+| --- | --- | --- |
+| Claude Codeプラグイン | `/agent-skills:review-quality main` | `/agent-skills:test-review main` |
+| Claude Code（`npx`） | `/review-quality main` | `/test-review main` |
+| Codex CLI・IDE拡張 | `$review-quality mainとの差分をレビューして` | `$test-review mainとの差分のテストをレビューして` |
 
 `main` は比較元です。PR番号を指定するとそのPRを、引数を省くと未コミットの変更を優先してレビューします。
 
